@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S Books - Recomendador com IA</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fontes do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Cabeçalho / Header -->
+    <header id="cabecalho">
+        <div class="logo">J.A.R.V.I.S Books</div>
+        <nav>
+            <span class="user-welcome" id="user-welcome">Bem-vindo visitante</span>
+            <button id="btn-login" class="btn-primary">Entrar</button>
+            <button id="btn-logout" class="btn-secondary hidden">Sair</button>
+            <button id="btn-admin" style="background: transparent; color: #666; border: none; font-size: 0.8rem;">🔌 Admin</button>
+        </nav>
+    </header>
+
+    <!-- Tela de Login e Cadastro (Oculta por padrão) -->
+    <div id="modal-auth" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="auth-title">Entrar</h2>
+            <form id="auth-form">
+                <input type="text" id="auth-username" placeholder="Nome de usuário" required />
+                <input type="password" id="auth-password" placeholder="Senha" required />
+                <button type="submit" class="btn-primary" id="auth-submit">Entrar</button>
+            </form>
+            <p id="toggle-auth">Não tem conta? <span class="link">Cadastre-se</span></p>
+        </div>
+    </div>
+
+    <!-- Página de Apresentação (Hero Banner) -->
+    <section class="apresentacao">
+        <div class="hero-content">
+            <h1>Descubra sua próxima grande leitura</h1>
+            <p> Estão aqui os melhores clássicos e os livros mais pedidos do momento
+                baseados exatamente no que você procura.</p>
+
+            <div class="taste-input-container">
+                <input type="text" id="user-taste"
+                    placeholder="Ex: Gosto de fantasia, magia, elfos e tramas políticas complexas...">
+                <button id="btn-recommend" class="btn-primary lg">Me Recomende</button>
+            </div>
+            <div id="loading-ia" class="hidden">Analisando gostos e buscando livros... (Pode demorar uns segundos)</div>
+        </div>
+    </section>
+
+    <!-- Filas de Livros em Cards -->
+    <main id="conteudo-livros">
+        <!-- Coleção Especial Harry Potter -->
+        <h2 class="row-title">Coleção Especial: Harry Potter</h2>
+        <div class="carousel-wrapper">
+            <button class="slider-btn left" onclick="scrollCarousel('livros-harry-potter', -1)">&#10094;</button>
+            <div class="row-container" id="livros-harry-potter">
+                <!-- Carregado via JS -->
+                <p style="color: #666; font-size: 0.9em; padding-left: 10px;">Encontrando magia...</p>
+            </div>
+            <button class="slider-btn right" onclick="scrollCarousel('livros-harry-potter', 1)">&#10095;</button>
+        </div>
+
+        <!-- Em Alta (Geral) -->
+        <h2 class="row-title">Em Alta na Biblioteca</h2>
+        <div class="carousel-wrapper">
+            <button class="slider-btn left" onclick="scrollCarousel('livros-em-alta', -1)">&#10094;</button>
+            <div class="row-container" id="livros-em-alta">
+                <!-- Carregado via JS -->
+                <p style="color: #666; font-size: 0.9em; padding-left: 10px;">Carregando destaques...</p>
+            </div>
+            <button class="slider-btn right" onclick="scrollCarousel('livros-em-alta', 1)">&#10095;</button>
+        </div>
+
+        <!-- Inteligência Artificial -->
+        <div id="secao-ia" class="hidden">
+            <h2 class="row-title" style="color: var(--primary-color);">Recomendados Inteligentes (Groq IA)</h2>
+            <div class="carousel-wrapper">
+                <button class="slider-btn left" onclick="scrollCarousel('livros-recomendados', -1)">&#10094;</button>
+                <div class="row-container" id="livros-recomendados">
+                    <!-- Os livros preenchidos pela pesquisa da IA entrarão aqui -->
+                </div>
+                <button class="slider-btn right" onclick="scrollCarousel('livros-recomendados', 1)">&#10095;</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Tela de Detalhes do Livro (Simulando "abrir/ler") -->
+    <div id="modal-book" class="modal hidden">
+        <div class="modal-content book-details" style="max-width: 700px; display: flex; text-align: left; gap: 20px;">
+            <img id="modal-book-img" src="" style="width: 200px; border-radius: 8px;">
+            <div>
+                <h2 id="modal-book-title" style="margin-bottom: 5px;">Título</h2>
+                <h4 id="modal-book-author" style="color: #aaa; margin-bottom: 15px;">Autor</h4>
+                <p id="modal-book-desc" style="font-size: 0.9em; line-height: 1.5; color: #ddd; margin-bottom: 20px;">
+                    Sinopse...</p>
+                <button class="btn-primary lg" id="btn-read-fake">Ler Agora</button>
+                <button class="btn-secondary lg" id="btn-close-book">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Painel do Administrador -->
+    <div id="modal-admin" class="modal hidden">
+        <div class="modal-content admin-dashboard" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary-color);">Painel de Controle</h2>
+                <button id="btn-close-admin" class="btn-secondary">Fechar</button>
+            </div>
+            
+            <p style="text-align: left; color: #ccc; margin-bottom: 20px;">Gerencie os cadastros abaixos. O sistema cruza os livros lidos na conta de cada usuário para alimentar a IA dele perfeitamente.</p>
+            
+            <div id="admin-user-list" style="text-align: left; margin-bottom: 30px;">
+                <!-- Tabela inserida por JS -->
+            </div>
+
+            <button id="btn-export-banco" class="btn-primary lg" style="width: 100%;">Baixar banco.json Atualizado</button>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>

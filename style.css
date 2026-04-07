@@ -1,0 +1,374 @@
+:root {
+    --bg-color: #141414;
+    --primary-color: #e50914; /* Netflix Red */
+    --primary-hover: #f40612;
+    --text-color: #ffffff;
+    --text-muted: #aaaaaa;
+    --modal-bg: rgba(0, 0, 0, 0.85);
+    --input-bg: #333333;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 4%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    transition: background-color var(--transition);
+}
+
+header.scrolled {
+    background-color: var(--bg-color);
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-welcome {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: background-color var(--transition), transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 8px 16px;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary.lg {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 8px 16px;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: black;
+}
+
+/* Modal / Auth */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+}
+
+.modal-content {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 40px 60px;
+    border-radius: 8px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#auth-form input {
+    width: 100%;
+    padding: 15px;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--input-bg);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+#auth-form input:focus {
+    background-color: #444;
+}
+
+#toggle-auth {
+    margin-top: 20px;
+    color: var(--text-muted);
+}
+
+.link {
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* Apresentação (Hero) */
+.apresentacao {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+    background: linear-gradient(to right, rgba(20,20,20,1) 10%, rgba(20,20,20,0) 80%), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    position: relative;
+}
+
+.apresentacao::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, var(--bg-color));
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 10;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #e0e0e0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.taste-input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.taste-input-container input {
+    flex: 1;
+    padding: 15px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    outline: none;
+}
+
+#loading-ia {
+    color: #ffc107; /* Amarelo para status */
+    font-weight: 600;
+}
+
+/* Main Content (Rows e Carrosseis) */
+main {
+    padding: 20px 4%;
+    position: relative;
+    z-index: 10;
+}
+
+.row-title {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 2rem;
+    border: none;
+    cursor: pointer;
+    z-index: 50;
+    height: 100%;
+    width: 50px;
+    opacity: 0;
+    transition: opacity var(--transition), background var(--transition);
+}
+
+.carousel-wrapper:hover .slider-btn {
+    opacity: 1;
+}
+
+.slider-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.slider-btn.left {
+    left: 0;
+}
+
+.slider-btn.right {
+    right: 0;
+}
+
+.row-container {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 20px 50px; /* Padding extra para n ficar debaixo da seta */
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+.row-container::-webkit-scrollbar {
+    display: none; /* Ocultar barra feia de scroll nativa */
+}
+
+/* Book Card Estilo Netflix */
+.book-card {
+    min-width: 200px;
+    width: 200px;
+    height: 300px;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    transition: transform var(--transition), z-index 0s;
+    cursor: pointer;
+    background-color: #222;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.book-card:hover {
+    transform: scale(1.15) translateY(-10px);
+    z-index: 100;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+}
+
+.book-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity var(--transition);
+}
+
+.book-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    transform: translateY(100%);
+    transition: transform var(--transition);
+}
+
+.book-card:hover .book-info {
+    transform: translateY(0);
+}
+
+.book-card:hover img {
+    opacity: 0.5;
+}
+
+.book-info h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.book-info p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Tabela de Administração */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid #444;
+}
+
+.admin-table th {
+    background-color: #222;
+    color: var(--primary-color);
+}
+
+.admin-table p {
+    font-size: 0.85rem;
+    color: #ccc;
+    background: #333;
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin: 2px;
+}

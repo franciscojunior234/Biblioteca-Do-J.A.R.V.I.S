@@ -1,0 +1,20 @@
+{
+    "usuarios": [
+        {
+            "username": "joao_leitor",
+            "password": "123",
+            "historico_livros": [
+                "Livro: Duna (Autor: Frank Herbert)",
+                "Livro: 1984 (Autor: George Orwell)"
+            ]
+        },
+        {
+            "username": "maria_potterhead",
+            "password": "abc",
+            "historico_livros": [
+                "Livro: Harry Potter e o Cálice de Fogo (Autor: J.K. Rowling)",
+                "Livro: Harry Potter e o Enigma do Príncipe (Autor: J.K. Rowling)"
+            ]
+        }
+    ]
+}
