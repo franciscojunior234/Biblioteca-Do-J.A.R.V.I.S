@@ -1,5 +1,6 @@
 import os
 import re
+from importlib import import_module
 from datetime import datetime
 
 
@@ -186,7 +187,9 @@ Abaixo esta o mapeamento automatizado da estrutura atual do sistema `{nome_proje
 
 def salvar_pdf(conteudo_final, pdf_output_path, nome_projeto):
     try:
-        from markdown_pdf import MarkdownPdf, Section
+        markdown_pdf = import_module("markdown_pdf")
+        MarkdownPdf = markdown_pdf.MarkdownPdf
+        Section = markdown_pdf.Section
     except ImportError:
         print("Aviso: biblioteca 'markdown-pdf' nao encontrada. Apenas o Markdown foi gerado.")
         print("Para gerar o PDF, instale com: pip install markdown-pdf")
